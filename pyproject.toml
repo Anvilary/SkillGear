@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillgear"
+dynamic = ["version"]
+description = "Harness-aware, local-first session mining for evidence-backed Agent Skills"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES"]
+authors = [{ name = "Anvilary Tools" }]
+keywords = ["ai-agents", "agent-skills", "session-mining", "cli", "developer-tools"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development",
+]
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+dev = ["pytest>=7.0", "ruff>=0.9"]
+
+[project.scripts]
+skillgear = "skillgear.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "skillgear.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["skillgear*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
